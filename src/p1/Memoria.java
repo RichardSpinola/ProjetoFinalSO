@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public class Memoria {
     private int tamanho;
     private int[][] memoria;
-   private ArrayList<Double> tempoLinhas = new ArrayList<>();
+    private ArrayList<Double> tempoLinhas = new ArrayList<>();
     private ArrayList<Double> tempoColunas = new ArrayList<>();
 
     public Memoria(int tamanho) {
