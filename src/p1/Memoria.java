@@ -90,8 +90,7 @@ public class Memoria {
         System.out.println("Media de Linhas: " + mediaLinhas() + " ms");
     }
 
-    public void iniciarColunas()
-    {
+    public void iniciarColunas() {
         for (int i = 0; i < 5; i++) {
             long inicio = System.nanoTime();
             colunas();
