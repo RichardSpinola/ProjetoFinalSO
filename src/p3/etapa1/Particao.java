@@ -3,7 +3,7 @@ package p3.etapa1;
 public class Particao {
     private final int inicio;
     private int tamanho;
-    private String pidProcesso; // null = particao livre
+    private String pidProcesso; 
 
     public Particao(int inicio, int tamanho, String pidProcesso) {
         this.inicio = inicio;
@@ -15,7 +15,6 @@ public class Particao {
         return inicio;
     }
 
-    // ultimo byte ocupado pela particao (inclusivo)
     public int getFim() {
         return inicio + tamanho - 1;
     }
