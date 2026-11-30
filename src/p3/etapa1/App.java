@@ -8,18 +8,19 @@ public class App {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("=== SIMULADOR DE PARTÇÕES VARIÁVEIS ===");
-        int numFrames = lerInteiroPositivo(scanner, "Numero de frames da memoria fisica: ");
-        int numPaginasVirtuais = lerInteiroPositivo(scanner, "Numero de paginas da memoria virtual: ");
-        int tamanhoPagina = lerInteiroPositivo(scanner, "Tamanho da pagina / frame (em bytes): ");
+        System.out.println("============ SIMULADOR DE PARTÇÕES VARIÁVEIS ============");
+        int numFrames = lerInteiroPositivo(scanner, "Número de frames da memória física: ");
+        int numPaginasVirtuais = lerInteiroPositivo(scanner, "Número de páginas da memória virtual: ");
+        int tamanhoPagina = lerInteiroPositivo(scanner, "Tamanho da página / frame (em bytes): ");
+
+        System.out.println("============================================================");
 
         int memoriaFisicaBytes = numFrames * tamanhoPagina;
         int memoriaVirtualBytes = numPaginasVirtuais * tamanhoPagina;
 
-        System.out.printf("Memoria Fisica: %d frames x %d bytes = %d bytes%n",
-                numFrames, tamanhoPagina, memoriaFisicaBytes);
-        System.out.printf("Memoria Virtual: %d paginas x %d bytes = %d bytes%n",
-                numPaginasVirtuais, tamanhoPagina, memoriaVirtualBytes);
+        System.out.printf("Memória Física: %d frames x %d bytes = %d bytes%n", numFrames, tamanhoPagina, memoriaFisicaBytes);
+        System.out.printf("Memória Virtual: %d páginas x %d bytes = %d bytes%n", numPaginasVirtuais, tamanhoPagina, memoriaVirtualBytes);
+        System.out.println("============================================================");
 
         Alocacao estrategia = lerEstrategia(scanner);
         SimuladorParticoes simulador = new SimuladorParticoes(memoriaFisicaBytes, estrategia);
@@ -28,10 +29,10 @@ public class App {
         boolean executando = true;
 
         while (executando) {
-            System.out.println("Escolha uma das opções abaixo:");
+            System.out.println("\nEscolha uma das opções abaixo:");
             System.out.println("1 - Alocar processo (PID e tamanho em bytes)");
             System.out.println("2 - Liberar processo (PID)");
-            System.out.println("3 - Mostrar mapa atual da memoria");
+            System.out.println("3 - Mostrar mapa atual da memória");
             System.out.println("4 - Trocar estrategia (First-Fit / Best-Fit / Worst-Fit)");
             System.out.println("5 - Executar roteiro de teste de fragmentacao externa");
             System.out.println("0 - Sair");
@@ -44,27 +45,32 @@ public class App {
                     String pidAlocar = scanner.next();
                     int tamanho = lerInteiroPositivo(scanner, "Tamanho solicitado (em bytes): ");
                     simulador.alocar(pidAlocar, tamanho);
+                    System.out.println("============================================================");
                     break;
 
                 case 2:
                     System.out.print("PID do processo a liberar: ");
                     String pidLiberar = scanner.next();
                     simulador.liberar(pidLiberar);
+                    System.out.println("============================================================");
                     break;
 
                 case 3:
                     simulador.exibirMapaMemoria();
+                    System.out.println("============================================================");
                     break;
 
                 case 4:
                     estrategia = lerEstrategia(scanner);
                     simulador = new SimuladorParticoes(memoriaFisicaBytes, estrategia);
-                    System.out.println("Simulador reiniciado com estrategia " + estrategia.getNome() + ".");
+                    System.out.println("Simulador reiniciado com estrategia " + estrategia.getNome());
                     simulador.exibirMapaMemoria();
+                    System.out.println("============================================================");
                     break;
 
                 case 5:
                     executarRoteiroFragmentacaoExterna(memoriaFisicaBytes);
+                    System.out.println("============================================================");
                     break;
 
                 case 0:
@@ -72,7 +78,8 @@ public class App {
                     break;
 
                 default:
-                    System.out.println("Opcao invalida.");
+                    System.out.println("Opção inválida.");
+                    System.out.println("============================================================");
                     break;
             }
         }
@@ -82,7 +89,7 @@ public class App {
 
     private static Alocacao lerEstrategia(Scanner scanner) {
         while (true) {
-            System.out.println("\nEstrategia de alocacao:");
+            System.out.println("\nEstrategia de alocação:");
             System.out.println("1 - First-Fit");
             System.out.println("2 - Best-Fit");
             System.out.println("3 - Worst-Fit");
@@ -107,7 +114,7 @@ public class App {
             if (scanner.hasNextInt()) {
                 return scanner.nextInt();
             }
-            System.out.println("Entrada invalida. Digite um numero inteiro.");
+            System.out.println("Entrada inválida. Digite um número inteiro");
             scanner.next();
         }
     }
@@ -118,12 +125,12 @@ public class App {
             if (valor > 0) {
                 return valor;
             }
-            System.out.println("O valor deve ser maior que zero.");
+            System.out.println("O valor deve ser maior que zero");
         }
     }
 
     private static void executarRoteiroFragmentacaoExterna(int memoriaTotal) {
-        System.out.println("\n=== ROTEIRO AUTOMATICO: DEMONSTRACAO DE FRAGMENTACAO EXTERNA ===");
+        System.out.println("\n=== ROTEIRO AUTOMÁTICO: DEMONSTRAÇÃO DE FRAGMENTAÇÃO EXTERNA ===");
         List<Alocacao> estrategias = List.of(
                 new FirstFit(),
                 new BestFit(),
