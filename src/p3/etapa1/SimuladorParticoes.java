@@ -105,11 +105,11 @@ public class SimuladorParticoes {
     }
 
     public void exibirMapaMemoria() {
-        System.out.println("=== MAPA DA MEMÓRIA (Total: " + tamanhoMemoriaTotal + " bytes) ===");
+        System.out.println("\n============ MAPA DA MEMÓRIA (Total: " + tamanhoMemoriaTotal + " bytes) ============");
         for (int i = 0; i < particoes.size(); i++) {
             Particao p = particoes.get(i);
             String status = p.isLivre() ? "LIVRE" : "OCUPADO (" + p.getPidProcesso() + ")";
-            System.out.printf("Particao %d: [%d..%d] | Tamanho: %d bytes | %s%n",
+            System.out.printf("Partição %d: [%d..%d] | Tamanho: %d bytes | %s%n",
                     i, p.getInicio(), p.getFim(), p.getTamanho(), status);
         }
         System.out.println("Memória livre total: " + calcularMemoriaLivreTotal() + " bytes");
