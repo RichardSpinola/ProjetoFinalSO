@@ -27,12 +27,15 @@ public class App {
                 switch (numOpc) {
                     case 1:
                         backend.rodarCorrida();
+                        System.out.println("==========================================");
                         break;
                     case 2:
                         backend.rodarDeadlock();
+                        System.out.println("==========================================");
                         break;
                     case 3:
                         backend.rodarCorrigido();
+                        System.out.println("==========================================");
                         break;
                     case 4:
                         sair = true;
@@ -40,6 +43,7 @@ public class App {
                         break;
                     default:
                         System.out.println("Selecione uma opção válida!");
+                        System.out.println("==========================================");
                         break;
                 }
             } catch (InputMismatchException e) {

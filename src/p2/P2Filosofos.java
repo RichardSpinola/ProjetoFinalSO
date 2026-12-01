@@ -17,7 +17,8 @@ public class P2Filosofos {
         for (int i = 0; i < numFilosofos; i++) {
             threads[i] = new Thread(() -> {
                 for (int j = 0; j < 200; j++) {
-                    // Operação não atômica (ler -> pausar -> gravar) para forçar perda de atualizações
+                    // Operação não atômica (ler -> pausar -> gravar) para forçar perda de
+                    // atualizações
                     int temp = totalRefeicoes;
                     try {
                         Thread.sleep(1);
@@ -41,7 +42,8 @@ public class P2Filosofos {
         System.out.println("Diferença: " + (esperado - totalRefeicoes));
     }
 
-    // Cenário 2 (Falha): Deadlock onde todos seguram o garfo esquerdo e esperam o direito
+    // Cenário 2 (Falha): Deadlock onde todos seguram o garfo esquerdo e esperam o
+    // direito
     public void rodarDeadlock() {
         ReentrantLock[] garfos = new ReentrantLock[numFilosofos];
         int[] donoDoGarfo = new int[numFilosofos];
@@ -64,12 +66,13 @@ public class P2Filosofos {
                     garfos[garfoEsq].lockInterruptibly();
                     donoDoGarfo[garfoEsq] = id;
                     System.out.println("O " + id + "°" + " Filosofo pegou o " + garfoEsq + "°" + " garfo.");
-                    
+
                     // Pausa proposital para garantir que todos segurem o garfo esquerdo juntos
                     Thread.sleep(500);
-                    
+
                     esperandoGarfo[id] = garfoDir;
-                    System.out.println("O " + id + "°" + " Filosofo esta tentando pegar o " + garfoDir + "°" + " garfo.");
+                    System.out
+                            .println("O " + id + "°" + " Filosofo esta tentando pegar o " + garfoDir + "°" + " garfo.");
                     garfos[garfoDir].lockInterruptibly(); // Travamento (deadlock) ocorre aqui
                 } catch (InterruptedException e) {
                 }
@@ -77,7 +80,8 @@ public class P2Filosofos {
             filosofos[i].start();
         }
 
-        // Watchdog: aguarda 3s sem progresso, exibe o estado de posse/espera e interrompe as threads
+        // Watchdog: aguarda 3s sem progresso, exibe o estado de posse/espera e
+        // interrompe as threads
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
@@ -96,11 +100,13 @@ public class P2Filosofos {
         }
     }
 
-    // Cenário 3 (Corrigido): Mutex nos recursos + Semáforo "Garçom" contra deadlock e starvation
+    // Cenário 3 (Corrigido): Mutex nos recursos + Semáforo "Garçom" contra deadlock
+    // e starvation
     public void rodarCorrigido() {
         System.out.println("Estratégia: Semáforo Garçom (quebra a condição de Espera Circular)");
         totalRefeicoes = 0;
-        // Semáforo com N-1 permissões quebra a Espera Circular; 'true' ativa fila justa (evita starvation)
+        // Semáforo com N-1 permissões quebra a Espera Circular; 'true' ativa fila justa
+        // (evita starvation)
         Semaphore garcom = new Semaphore(numFilosofos - 1, true);
         ReentrantLock travaContador = new ReentrantLock(); // Exclusão mútua no contador
         ReentrantLock[] garfos = new ReentrantLock[numFilosofos];
@@ -148,7 +154,8 @@ public class P2Filosofos {
         for (int t = 1; t <= 5; t++) {
             try {
                 Thread.sleep(2000);
-            } catch (InterruptedException e) {}
+            } catch (InterruptedException e) {
+            }
             System.out.println("[" + (t * 2) + "s] Total de refeições até agora: " + totalRefeicoes);
         }
 
@@ -157,7 +164,8 @@ public class P2Filosofos {
         for (int f = 0; f < numFilosofos; f++) {
             try {
                 filosofos[f].join();
-            } catch (InterruptedException e) {}
+            } catch (InterruptedException e) {
+            }
         }
 
         // Verifica que todos os filósofos progrediram e que os totais batem
