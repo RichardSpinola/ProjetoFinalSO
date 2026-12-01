@@ -2,6 +2,7 @@ package p1;
 
 import java.util.ArrayList;
 
+// Classe responsável por alocar a matriz e medir o efeito da localidade espacial e da cache
 public class Memoria {
     private int tamanho;
     private int[][] memoria;
@@ -20,18 +21,17 @@ public class Memoria {
         preencher();
     }
 
+    // Inicializa todos os elementos da matriz com 1
     public void preencher() {
-
         for (int i = 0; i < this.tamanho; i++) {
             for (int j = 0; j < this.tamanho; j++) {
                 memoria[i][j] = 1;
             }
         }
-
     }
 
+    // Percurso linha a linha: boa localidade espacial (aproveita as linhas de cache)
     public long linhas() {
-
         long soma = 0;
         for (int i = 0; i < this.tamanho; i++) {
             for (int j = 0; j < this.tamanho; j++) {
@@ -41,8 +41,8 @@ public class Memoria {
         return soma;
     }
 
+    // Percurso coluna a coluna: má localidade espacial (gera mais cache misses)
     public long colunas() {
-
         long soma = 0;
         for (int j = 0; j < this.tamanho; j++) {
             for (int i = 0; i < this.tamanho; i++) {
@@ -52,6 +52,7 @@ public class Memoria {
         return soma;
     }
 
+    // Converte o tempo medido em nanossegundos para milissegundos
     public double miliS(long fim, long inicio) {
         double tempoMs = (fim - inicio) / 1_000_000.0;
         return tempoMs;
@@ -62,10 +63,7 @@ public class Memoria {
         for (double tempo : tempoLinhas) {
             soma += tempo;
         }
-
-        double media = soma / tempoLinhas.size();
-        return media;
-
+        return soma / tempoLinhas.size();
     }
 
     public double mediaColunas() {
@@ -73,11 +71,10 @@ public class Memoria {
         for (double tempo : tempoColunas) {
             soma += tempo;
         }
-
-        double media = soma / tempoColunas.size();
-        return media;
+        return soma / tempoColunas.size();
     }
 
+    // Executa 5 medições do percurso por linhas e exibe a média
     public void iniciarLinhas() {
         for (int i = 0; i < 5; i++) {
             long inicio = System.nanoTime();
@@ -85,11 +82,11 @@ public class Memoria {
             long fim = System.nanoTime();
             tempoLinhas.add(miliS(fim, inicio));
             System.out.println("Tempo: " + miliS(fim, inicio) + " ms");
-
         }
         System.out.println("Media de Linhas: " + mediaLinhas() + " ms");
     }
 
+    // Executa 5 medições do percurso por colunas e exibe a média
     public void iniciarColunas() {
         for (int i = 0; i < 5; i++) {
             long inicio = System.nanoTime();
@@ -97,7 +94,6 @@ public class Memoria {
             long fim = System.nanoTime();
             tempoColunas.add(miliS(fim, inicio));
             System.out.println("Tempo: " + miliS(fim, inicio) + " ms");
-
         }
         System.out.println("Media de Colunas: " + mediaColunas() + " ms");
     }
