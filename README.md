@@ -3,9 +3,9 @@ Projeto final da disciplina de Sistemas Operacionais, do curso de Análise e Des
 
 Autores:
 
-Arthur Barbosa Bigdêdd
-Richard Oliveira de Cerqueira Spinola
+- Arthur Barbosa Bigdêdd
+- Richard Oliveira de Cerqueira Spinola
 
-Sobre o projeto
+Sobre o projeto:
 
 Este repositório reúne os códigos em Java desenvolvidos para o relatório técnico do projeto final da matéria, dirigido pelo professor Adelito Tosta Inacio da Silva.
