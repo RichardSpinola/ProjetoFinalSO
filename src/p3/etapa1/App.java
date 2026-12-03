@@ -32,9 +32,8 @@ public class App {
             System.out.println("\nEscolha uma das opções abaixo:");
             System.out.println("1 - Alocar processo (PID e tamanho em bytes)");
             System.out.println("2 - Liberar processo (PID)");
-            System.out.println("3 - Mostrar mapa atual da memória");
-            System.out.println("4 - Trocar estrategia (First-Fit / Best-Fit / Worst-Fit)");
-            System.out.println("5 - Executar roteiro de teste de fragmentacao externa");
+            System.out.println("3 - Trocar estrategia (First-Fit / Best-Fit / Worst-Fit)");
+            System.out.println("4 - Executar roteiro de teste de fragmentacao externa");
             System.out.println("0 - Sair");
             System.out.println("============================================================");
 
@@ -56,11 +55,6 @@ public class App {
                     break;
 
                 case 3:
-                    simulador.exibirMapaMemoria();
-                    System.out.println("============================================================");
-                    break;
-
-                case 4:
                     estrategia = lerEstrategia(scanner);
                     simulador = new SimuladorParticoes(memoriaFisicaBytes, estrategia);
                     System.out.println("Simulador reiniciado com estrategia " + estrategia.getNome());
@@ -68,7 +62,7 @@ public class App {
                     System.out.println("============================================================");
                     break;
 
-                case 5:
+                case 4:
                     executarRoteiroFragmentacaoExterna(memoriaFisicaBytes);
                     System.out.println("============================================================");
                     break;
