@@ -73,7 +73,7 @@ public class SimuladorParticoes {
         boolean encontro = false;
 
         for (Particao p : particoes) {
-            if (pid == p.getPidProcesso()) {
+            if (pid.equals(p.getPidProcesso())) {
                 p.setPidProcesso(null);
                 encontro = true;
             }
