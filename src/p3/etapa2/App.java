@@ -26,9 +26,8 @@ public class App {
                 System.out.println("1 - Alocar processo (PID e tamanho em bytes)");
                 System.out.println("2 - Liberar processo (PID)");
                 System.out.println("3 - Exibir tabela de páginas de um processo");
-                System.out.println("4 - Exibir todas as tabelas e mapa de frames");
-                System.out.println("5 - Traduzir endereco virtual para físico");
-                System.out.println("6 - Repetir roteiro da Etapa 1 (sem fragmentacao externa)");
+                System.out.println("4 - Traduzir endereco virtual para físico");
+                System.out.println("5 - Repetir roteiro da Etapa 1 (sem fragmentacao externa)");
                 System.out.println("0 - Sair");
                 System.out.println("============================================================");
                 int opcao = lerInteiro(scanner, "Opção: ");
@@ -54,12 +53,6 @@ public class App {
                         break;
                     }
                     case 4: {
-                        simulador.exibirTodasTabelas();
-                        simulador.exibirMapaFrames();
-                        System.out.println("============================================================");
-                        break;
-                    }
-                    case 5: {
                         String pidTraduzir = lerTextoObrigatorio(scanner, "PID do processo: ");
                         int enderecoVirtual = lerInteiroNaoNegativo(scanner, "Endereco virtual (em bytes): ");
                         boolean escrita = lerOperacaoEscrita(scanner);
@@ -67,7 +60,7 @@ public class App {
                         System.out.println("============================================================");
                         break;
                     }
-                    case 6: {
+                    case 5: {
                         executarRoteiroSemFragmentacaoExterna(numFrames, numPaginasVirtuais, tamanhoPagina);
                         System.out.println("============================================================");
                         break;
