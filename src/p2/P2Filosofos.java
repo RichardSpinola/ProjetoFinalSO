@@ -151,7 +151,7 @@ public class P2Filosofos {
         }
 
         // Imprime progresso periódico para comprovar execução contínua sem travar
-        for (int t = 1; t <= 5; t++) {
+        for (int t = 1; t <= 30; t++) {
             try {
                 Thread.sleep(2000);
             } catch (InterruptedException e) {
